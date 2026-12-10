@@ -11,10 +11,10 @@ Skills live in the `skills/` directory.
 | [impossible-states](skills/impossible-states/SKILL.md) | Simplify a codebase by making invalid states unrepresentable, carrying parsed types through every consumer, and removing redundant defenses. |
 | [remove-low-value-tests](skills/remove-low-value-tests/SKILL.md) | Remove unjustified tests, preserve behavioral coverage, and simplify obsolete production seams. |
 | [lgtm](skills/lgtm/SKILL.md) | Land a PR, an ordered list of PRs, or a stack, babysit checks, follow a documented deployment, and stop their dev servers. |
-| [lfg](skills/lfg/SKILL.md) | Take a request to an open PR with a Sol review ledger and proof, delegating parts when the work spans several tickets. |
-| [sol-review](skills/sol-review/SKILL.md) | Run one read-only code review pass by the latest GPT Sol, check every finding, and report a ledger. |
+| [lfg](skills/lfg/SKILL.md) | Take a request to an open PR with a peer review ledger and proof, delegating parts when the work spans several tickets. |
+| [peer-review](skills/peer-review/SKILL.md) | Run one read-only code review pass by the latest Claude Fable, check every finding, and report a ledger. |
 | [proof](skills/proof/SKILL.md) | Capture evidence that a change works: labelled before/after captures, a screen recording, or command output, attached to the PR. |
-| [council](skills/council/SKILL.md) | Ask three models from three providers to weigh in on code, design, architecture, or UI, each with a score out of 10. |
+| [council](skills/council/SKILL.md) | Ask two models from different providers to weigh in on code, design, architecture, or UI, each with a score out of 10. |
 
 ## impossible-states
 
@@ -92,13 +92,13 @@ It discovers checks, the merge method, stack tooling, deployment, and server rul
 
 ## lfg
 
-Take a request to an open PR: restate the intent, implement the smallest change on a feature branch, run the checks, review it with [sol-review](#sol-review), prove it with [proof](#proof), and open the PR with the proof and the review ledger in its body.
+Take a request to an open PR: restate the intent, implement the smallest change on a feature branch, run the checks, review it with [peer-review](#peer-review), prove it with [proof](#proof), and open the PR with the proof and the review ledger in its body.
 
 ```sh
 npx skills add https://github.com/klaemo/skills --skill lfg
 ```
 
-It calls `sol-review` and `proof`, so install those as well.
+It calls `peer-review` and `proof`, so install those as well.
 
 Invoke explicitly with `/lfg` in Claude Code or `$lfg` in Codex. It never merges; run [lgtm](#lgtm) to land the PR.
 
@@ -109,19 +109,19 @@ When the work spans several tickets, or you ask it to delegate, the agent become
 /lfg tickets ENG-12, ENG-13 and ENG-14, delegate each
 ```
 
-## sol-review
+## peer-review
 
-Run exactly one read-only code review pass by the latest GPT Sol at high reasoning effort. The calling agent checks every finding itself, fixes or declines it with evidence, reruns the checks, and reports a ledger. Fixes are not re-reviewed, and nothing is pushed.
+Run exactly one read-only code review pass by the latest Claude Fable at high reasoning effort. The calling agent checks every finding itself, fixes or declines it with evidence (keeping fixes minimal and avoiding low-value permanent tests), reruns the checks, and reports a ledger. Fixes are not re-reviewed, and nothing is pushed.
 
 ```sh
-npx skills add https://github.com/klaemo/skills --skill sol-review
+npx skills add https://github.com/klaemo/skills --skill peer-review
 ```
 
-Invoke with `/sol-review` in Claude Code or `$sol-review` in Codex, or ask for a Sol review; other skills such as [lfg](#lfg) call it too. When the repository has its own code-review skill, the reviewer follows it. Name another model or effort to override the default:
+Invoke with `/peer-review` in Claude Code or `$peer-review` in Codex, or ask for a peer review; other skills such as [lfg](#lfg) call it too. When the repository has its own code-review skill, the reviewer follows it. Name another model or effort to override the default:
 
 ```text
-/sol-review
-/sol-review the changes on this branch compared with main, at max effort
+/peer-review
+/peer-review the changes on this branch compared with main, at max effort
 ```
 
 The reviewer is started in T3 Code through its delegation tools, elsewhere through the harness's subagent tools. When the reviewer model cannot be reached, the skill reports that instead of using another model.
@@ -138,7 +138,7 @@ Invoke with `/proof` in Claude Code or `$proof` in Codex, or ask for proof; agen
 
 ## council
 
-Convene three models, by default the latest Gemini Neon, GPT Sol, and Claude Fable at high reasoning effort, to weigh in read-only and in parallel on a code review or a design, architecture, or UI question. Each member returns findings and a score out of 10. The agent checks findings as they arrive and summarizes agreements, disagreements, and next steps, keeping scope to the request.
+Convene two models, by default the latest Gemini Neon and Claude Fable at high reasoning effort, to weigh in read-only and in parallel on a code review or a design, architecture, or UI question. Each member returns findings and a score out of 10. The agent checks findings as they arrive and summarizes agreements, disagreements, and next steps, keeping scope to the request.
 
 ```sh
 npx skills add https://github.com/klaemo/skills --skill council
@@ -149,7 +149,7 @@ Invoke with `/council` in Claude Code or `$council` in Codex, or ask for a counc
 ```text
 /council review this branch
 /council should the sync queue live in the worker or the database?
-/council with GPT Sol and Claude Fable, get the score to 9
+/council with Claude Opus and Gemini Neon, get the score to 9
 ```
 
 ## Install from a local checkout

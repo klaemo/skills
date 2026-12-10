@@ -1,6 +1,6 @@
 ---
 name: lfg
-description: Take a request to an open PR with a Sol review ledger and proof, delegating parts when the work spans several tickets.
+description: Take a request to an open PR with a peer review ledger and proof, delegating parts when the work spans several tickets.
 disable-model-invocation: true
 ---
 
@@ -20,9 +20,9 @@ Work on a feature branch: continue on the current branch if already on one (leav
 
 Make the smallest change that works, run the repo's checks, and fix regressions (confirm any remaining failure is pre-existing on the base). Commit the change.
 
-## 3. Review with `sol-review`
+## 3. Review with `peer-review`
 
-Run `sol-review` against the recorded base. Commit its fixes and keep the ledger for the PR body. If the review pass fails without a ledger, stop before opening a PR and report the blocker.
+Run `peer-review` against the recorded base. Commit its fixes and keep the ledger for the PR body. If the review pass fails without a ledger, stop before opening a PR and report the blocker.
 
 ## 4. Prove with `proof`
 
@@ -32,7 +32,7 @@ If UI or observable behavior changed, run `proof` against the recorded base (wit
 
 Push and open (or update) the PR against the recorded base following repo conventions. Include:
 - Intent and short summary
-- The `sol-review` ledger
+- The `peer-review` ledger
 - Checks run and results
 - Last, the `## Proof` section per `proof` (or why none applies)
 
