@@ -14,7 +14,7 @@ Skills live in the `skills/` directory.
 | [lfg](skills/lfg/SKILL.md) | Take a request to an open PR with a peer review ledger and proof, delegating parts when the work spans several tickets. |
 | [peer-review](skills/peer-review/SKILL.md) | Run one read-only code review pass by the latest Claude Fable, check every finding, and report a ledger. |
 | [proof](skills/proof/SKILL.md) | Capture evidence that a change works: labelled before/after captures, a screen recording, or command output, attached to the PR. |
-| [council](skills/council/SKILL.md) | Ask two models from different providers to weigh in on code, design, architecture, or UI, each with a score out of 10. |
+| [council](skills/council/SKILL.md) | Ask three models from three providers to weigh in on code, design, architecture, or UI, each with a score out of 10. |
 
 ## impossible-states
 
@@ -138,7 +138,7 @@ Invoke with `/proof` in Claude Code or `$proof` in Codex, or ask for proof; agen
 
 ## council
 
-Convene two models, by default the latest Gemini Neon and Claude Fable at high reasoning effort, to weigh in read-only and in parallel on a code review or a design, architecture, or UI question. Each member returns findings and a score out of 10. The agent checks findings as they arrive and summarizes agreements, disagreements, and next steps, keeping scope to the request.
+Convene three models, by default GPT-6.3 Astra and the latest Gemini Neon and Claude Fable at high reasoning effort, to weigh in read-only and in parallel on a code review or a design, architecture, or UI question. Each member returns findings and a score out of 10. The agent checks findings as they arrive and summarizes agreements, disagreements, and next steps, keeping scope to the request.
 
 ```sh
 npx skills add https://github.com/klaemo/skills --skill council

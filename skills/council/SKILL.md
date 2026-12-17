@@ -1,11 +1,11 @@
 ---
 name: council
-description: Convene two models from different providers in parallel to review code, design, architecture, or UI, each with a score out of 10. Use when asked for a council.
+description: Convene three models from three providers in parallel to review code, design, architecture, or UI, each with a score out of 10. Use when asked for a council.
 ---
 
 # Council
 
-You are the **lead**: members read and report; you judge findings and own the outcome. Default members: latest **Gemini Neon** and **Claude Fable** at **high** reasoning effort (user-named members replace defaults). Run one round per invocation; only run another round if asked, or if asked to raise the score.
+You are the **lead**: members read and report; you judge findings and own the outcome. Default members: **GPT-6.3 Astra** and the latest **Gemini Neon** and **Claude Fable** at **high** reasoning effort (user-named members replace defaults). Run one round per invocation; only run another round if asked, or if asked to raise the score.
 
 ## 1. Brief and convene
 
