@@ -15,6 +15,8 @@ Skills live in the `skills/` directory.
 | [peer-review](skills/peer-review/SKILL.md) | Run one read-only code review pass by the latest Claude Fable, check every finding, and report a ledger. |
 | [proof](skills/proof/SKILL.md) | Capture evidence that a change works: labelled before/after captures, a screen recording, or command output, attached to the PR. |
 | [council](skills/council/SKILL.md) | Ask three models from three providers to weigh in on code, design, architecture, or UI, each with a score out of 10. |
+| [api-design](skills/api-design/SKILL.md) | Design or audit an API, module boundary, or codebase structure using six lenses and real call-site ergonomics. |
+| [simplify](skills/simplify/SKILL.md) | Simplify code by deleting unnecessary concepts, state, indirection, and work while preserving real features and public contracts. |
 
 ## impossible-states
 
@@ -150,6 +152,37 @@ Invoke with `/council` in Claude Code or `$council` in Codex, or ask for a counc
 /council review this branch
 /council should the sync queue live in the worker or the database?
 /council with Claude Opus and Gemini Neon, get the score to 9
+```
+
+## api-design
+
+Design or audit an API, module boundary, or codebase structure using six overlapping lenses (single source of truth, functional core / imperative shell, making illegal states unrepresentable, declarative replace over incremental mutation, orthogonality, and encapsulation) and real call-site ergonomics. Adapted from Kit Langton's `api-design` skill.
+
+```sh
+npx skills add https://github.com/klaemo/skills --skill api-design
+```
+
+Invoke with `/api-design` in Claude Code or `$api-design` in Codex, or ask to design an API/module boundary or audit codebase structure. Design sessions settle real call sites before implementing anything; codebase audits stay read-only by default and require disproof before reporting findings.
+
+```text
+/api-design design the webhook delivery API
+/api-design audit src/billing
+```
+
+## simplify
+
+Simplify code by deleting unnecessary concepts, state, indirection, and work while preserving real features, public interfaces, error behavior, and lifecycle guarantees. Runs directly in-context across six lenses — including an inversion lens (*"how do we delete 40–50% of this while keeping the exact same behavior?"*) — without multi-agent overhead on normal scopes. Adapted from Kit Langton's `simplify` skill.
+
+```sh
+npx skills add https://github.com/klaemo/skills --skill simplify
+```
+
+Invoke with `/simplify` in Claude Code or `$simplify` in Codex, or ask to simplify code, a PR, or a subsystem. Note that installing this skill in Claude Code overrides the bundled `/simplify` skill.
+
+```text
+/simplify
+/simplify src/sync
+/simplify the changes on this branch compared with main
 ```
 
 ## Install from a local checkout
