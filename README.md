@@ -12,7 +12,7 @@ Skills live in the `skills/` directory.
 | [remove-low-value-tests](skills/remove-low-value-tests/SKILL.md) | Remove unjustified tests, preserve behavioral coverage, and simplify obsolete production seams. |
 | [lgtm](skills/lgtm/SKILL.md) | Land a PR, an ordered list of PRs, or a stack, babysit checks, follow a documented deployment, and stop their dev servers. |
 | [lfg](skills/lfg/SKILL.md) | Take a request to an open PR with a peer review ledger and proof, delegating parts when the work spans several tickets. |
-| [peer-review](skills/peer-review/SKILL.md) | Run one read-only code review pass by the latest Claude Fable, check every finding, and report a ledger. |
+| [peer-review](skills/peer-review/SKILL.md) | Run one read-only cross-lab code review pass (GPT-6.3 Astra, or Gemini Neon from GPT), check every finding, and report a ledger. |
 | [proof](skills/proof/SKILL.md) | Capture evidence that a change works: labelled before/after captures, a screen recording, or command output, attached to the PR. |
 | [council](skills/council/SKILL.md) | Ask three models from three providers to weigh in on code, design, architecture, or UI, each with a score out of 10. |
 | [api-design](skills/api-design/SKILL.md) | Design or audit an API, module boundary, or codebase structure using six lenses and real call-site ergonomics. |
@@ -113,7 +113,7 @@ When the work spans several tickets, or you ask it to delegate, the agent become
 
 ## peer-review
 
-Run exactly one read-only code review pass by the latest Claude Fable at high reasoning effort. The calling agent checks every finding itself, fixes or declines it with evidence (keeping fixes minimal and avoiding low-value permanent tests), reruns the checks, and reports a ledger. Fixes are not re-reviewed, and nothing is pushed.
+Run exactly one read-only cross-lab code review pass at high reasoning effort: GPT-6.3 Astra by default, or the latest Gemini Neon when the calling agent is already on an OpenAI/GPT model. The calling agent checks every finding itself, fixes or declines it with evidence (keeping fixes minimal and avoiding low-value permanent tests), reruns the checks, and reports a ledger. Fixes are not re-reviewed, and nothing is pushed.
 
 ```sh
 npx skills add https://github.com/klaemo/skills --skill peer-review

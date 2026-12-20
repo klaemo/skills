@@ -1,11 +1,11 @@
 ---
 name: peer-review
-description: Run one read-only code review pass by the latest Claude Fable, with the caller judging and fixing or declining each finding in a ledger. Use when asked for a peer review.
+description: Run one read-only cross-lab code review pass, with the caller judging and fixing or declining each finding in a ledger. Use when asked for a peer review.
 ---
 
 # Peer review
 
-One read-only review pass of one change by the latest **Claude Fable** at **high** reasoning effort (unless the user names another model or effort). The reviewer reads and reports; you judge every finding and make fixes. Fixes stay in the working tree (don't commit or push) and are **not** re-reviewed — another pass requires a new invocation.
+One read-only review pass of one change by a cross-lab reviewer at **high** reasoning effort — **GPT-6.3 Astra** by default, or the latest **Gemini Neon** when the caller is already on an OpenAI/GPT model (unless the user names another model or effort). The reviewer reads and reports; you judge every finding and make fixes. Fixes stay in the working tree (don't commit or push) and are **not** re-reviewed — another pass requires a new invocation.
 
 ## 1. Prepare scope and checks
 
@@ -15,11 +15,11 @@ Pin the diff from a base SHA to the working tree plus in-scope untracked files (
 
 ## 2. Run the reviewer
 
-Resolve the newest Claude Fable + high effort (or user override) at runtime:
-- **T3 Code**: `orchestrator_capabilities` (with `search` if missing), then `delegate_task` with `role: "review"`, the brief as `task`, model in `target`, effort in `target.options`.
+Resolve the selected reviewer + high effort (or user override) at runtime:
+- **T3 Code**: `orchestrator_capabilities` (check `inheritedProviderInstanceId` / `inheritedModel` to pick the cross-lab default, `search` if the target is missing), then `delegate_task` with `role: "review"`, the brief as `task`, model in `target`, effort in `target.options`.
 - **Other harnesses**: subagent tool on that model.
 
-If that model cannot be reached, stop and report the blocker — never fall back to another model. Leave scoped files untouched while the reviewer runs. A terminal error or empty reply is a failed pass (report failure, no ledger).
+If the selected model cannot be reached, stop and report the blocker — never fall back to another model. Leave scoped files untouched while the reviewer runs. A terminal error or empty reply is a failed pass (report failure, no ledger).
 
 Give the reviewer a self-contained brief containing:
 - **Read-only rule**: read files and run read-only commands only; leave files, git state, and any PR unchanged; start no subagents.
