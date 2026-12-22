@@ -119,5 +119,5 @@ const getUser = (id: string) => userClient.getUser(id)
 - Stay read-only by default (report findings and grouped refactors; edit only when asked). Read repository architecture/style guides (`AGENTS.md`, `CLAUDE.md`) and skip generated, vendored, and migration files.
 - Pin a commit SHA and establish scope (full repo, directory, or branch diff). On large codebases, fan out parallel fast read-only subagents (leaving repo/git untouched); on small scopes, audit directly.
 - Slice passes by lens (one or two principles per pass, plus failure-mode passes when hunting live bugs), by module or area, or a mix; codebase size decides. Let passes overlap: **convergence** on the same spot is a strong ranking signal.
-- Verify every candidate in real code, try to **disprove** it first (a guard, test, or comment making it intentional), and cap each pass at ~6 findings so nothing pads.
+- Verify every candidate in real code, try to **disprove** it first (a guard, test, or comment making it intentional), and rank the survivors by impact.
 - Drop false positives, spot-check surviving findings against the real files, and group them into small, focused refactors. Done when every reported finding cites `file:line` at the pinned SHA and survived disproof.

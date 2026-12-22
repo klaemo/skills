@@ -113,7 +113,7 @@ When the work spans several tickets, or you ask it to delegate, the agent become
 
 ## peer-review
 
-Run exactly one read-only cross-lab code review pass at high reasoning effort: GPT-6.3 Astra by default, or the latest Gemini Neon when the calling agent is already on an OpenAI/GPT model. The calling agent checks every finding itself, fixes or declines it with evidence (keeping fixes minimal and avoiding low-value permanent tests), reruns the checks, and reports a ledger. Fixes are not re-reviewed, and nothing is pushed.
+Run exactly one read-only cross-lab code review pass at high reasoning effort: GPT-6.3 Astra by default, or the latest Gemini Neon when the calling agent is already on an OpenAI/GPT model. The calling agent checks every finding itself, fixes or declines it with evidence (keeping fixes minimal and avoiding low-value permanent tests), runs the full checks once after the fixes, and reports a ledger. Fixes are not re-reviewed, and nothing is pushed.
 
 ```sh
 npx skills add https://github.com/klaemo/skills --skill peer-review

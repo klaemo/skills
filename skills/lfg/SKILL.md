@@ -18,7 +18,7 @@ State the intent in 1–2 lines (what changes and what's observable). If the wor
 
 Work on a feature branch: continue on the current branch if already on one (leaving unrelated uncommitted edits out), or fetch and branch from the default branch's latest commit (or user-named base). Never commit to the default branch. Record the PR base (existing PR base, user-named base, or default branch).
 
-Make the smallest change that works, run the repo's checks, and fix regressions (confirm any remaining failure is pre-existing on the base). Commit the change.
+Make the smallest change that works, run the checks that cover it, and fix regressions (confirm any remaining failure is pre-existing on the base). Commit the change. The repo's full checks run once, at the end of step 3. Put unrelated problems you notice in the report instead of fixing them.
 
 ## 3. Review with `peer-review`
 
@@ -38,4 +38,4 @@ Push and open (or update) the PR against the recorded base following repo conven
 
 ## Report
 
-List each PR link (stack order, bottom first) with its intent, proof summary, ledger summary, anything unproven, and decisions made. Note that nothing is merged and `lgtm` lands it.
+List each PR link (stack order, bottom first) with its intent, proof summary, ledger summary, anything unproven, decisions made, and unrelated problems noticed. Note that nothing is merged and `lgtm` lands it.

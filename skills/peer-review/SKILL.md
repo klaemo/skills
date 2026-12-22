@@ -11,7 +11,7 @@ One read-only review pass of one change by a cross-lab reviewer at **high** reas
 
 Pin the diff from a base SHA to the working tree plus in-scope untracked files (keep unrelated changes out via path filters; ask if they don't separate cleanly):
 - Base: caller-supplied base/scope, `HEAD` for uncommitted-only, PR base merge-base, or remote default merge-base (after fetching).
-- Run repo checks and fix failures caused by the change before reviewing (confirm remaining failures are pre-existing on the base).
+- Run the checks that cover the change and fix failures it caused before reviewing (confirm remaining failures are pre-existing on the base). Reuse results already obtained on the same code.
 
 ## 2. Run the reviewer
 
@@ -33,7 +33,7 @@ Verify every finding against the code (reproduce when possible) and grade severi
 - **fixed**: smallest fix (prefer deleting/narrowing over new abstractions) and prove it (repro, throwaway test, or runtime check); commit a permanent test only if it clears the repo's testing bar (delete throwaway repro tests after verifying; never add tests to satisfy a nit).
 - **declined**: cite evidence (`file:line`, test, command output, or the repo's testing bar), or note out-of-scope/nit items as follow-ups.
 
-Rerun checks from step 1 and ensure fixes stay minimal. Report (even when there are no findings):
+Keep fixes minimal. Once they are all in, run the repo's full checks once. Report (even when there are no findings):
 
 ```markdown
 ## Peer review
