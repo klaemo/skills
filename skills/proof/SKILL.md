@@ -9,7 +9,7 @@ description: Capture observed before/after proof (collages, screen recordings, o
 
 ## 1. Plan and capture
 
-From the diff against its base (caller-supplied, PR base, default-branch merge-base, or `HEAD` for uncommitted work; untracked files included), map every changed surface (screens, components across all render sites, routes, commands, endpoints, jobs) and every touched UI state (hover, tooltip, dialog, empty, loading, error, dark mode, mobile width). Mark non-observable hunks (types, internal renames) with their reason.
+From the diff against its base (caller-supplied, PR base, default-branch merge-base, or `HEAD` for uncommitted work; untracked files included), map every changed surface (screens, components across all render sites, routes, commands, endpoints, jobs) and every UI state whose look or behavior the diff changes (such as hover, dialog, empty, error, dark mode, or mobile width). Mark non-observable hunks (types, internal renames) with their reason.
 
 Pick the form per surface:
 - **Static UI**: labelled before/after collage per surface (matching trigger, viewport, data, theme — e.g. ImageMagick `montage` or screenshotted HTML).

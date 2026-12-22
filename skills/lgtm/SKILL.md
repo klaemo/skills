@@ -23,9 +23,9 @@ For stacked PRs, record each PR's fork point (parent branch head) before merging
 Process one PR at a time:
 
 1. Fetch the target repo's default branch (discover it rather than assuming `main`/`origin`) and rebase onto it. For a stacked PR whose parent was squash-merged, retarget to the default branch and replay only its own layer (`git rebase --onto <default> <fork-point>`), or use stack tooling and verify the base and diff contain only this layer. Clarify intentionally non-default bases outside a stack.
-2. Run required local validation and push with `--force-with-lease` against the recorded pre-rebase remote head (inspect concurrent changes if the lease fails).
+2. Locally validate only what the rebase changed (resolved conflicts, or base changes that touch the same code) and any required check that CI does not run; CI covers the rest. Push with `--force-with-lease` against the recorded pre-rebase remote head (inspect concurrent changes if the lease fails).
 3. Wait for checks on the current remote head: in T3 Code, call `watch_pull_request` and end the turn (unwatch on merge or any handback, including blocked runs); elsewhere use bounded polling, or report pending checks and stop if neither is available.
-4. Fix in-scope CI failures, validate, push, and wait on the new head. Stop and report a concrete blocker if the same failure persists after two fixes, or if progress needs credentials, human review, or out-of-scope changes.
+4. Fix in-scope CI failures, rerun the check that failed, push, and wait on the new head. Stop and report a concrete blocker if the same failure persists after two fixes, or if progress needs credentials, human review, or out-of-scope changes.
 5. Before merging, verify the live head, base, green checks, valid approvals, and resolved blocking threads (return to step 1 if the base advanced and repo rules require an update). Never bypass branch protection or merge queues (`--admin`, weakened checks).
 6. Merge with the repo's documented method (default: squash when allowed), **bound to the verified head SHA** (e.g. `gh pr merge --match-head-commit <sha>`). Use stack merge tooling, auto-merge, or a merge queue only if they preserve head-SHA binding, and keep watching until actually merged.
 

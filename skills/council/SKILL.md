@@ -9,7 +9,7 @@ You are the **lead**: members read and report; you judge findings and own the ou
 
 ## 1. Brief and convene
 
-For code reviews, finish known fixes and run repo checks first. Write one self-contained brief sent verbatim to every member:
+For code reviews, finish known fixes first and get current check results, reusing any already obtained on the same code. Write one self-contained brief sent verbatim to every member:
 - The user's request, context (repo path + pinned base SHA, diff command, and in-scope untracked paths for code; relevant files, constraints, and options for design/arch/UI), out-of-scope note, check results, and the repo's code-review guide path if applicable (read-only rule and reply format outrank it).
 - **Read-only rule**: read files and run read-only commands only; leave files, git state, and any PR unchanged; start no subagents.
 - **Reply format**: `C1 [blocker|should|nit] <file:line or area> <claim>. Fix: <suggestion>`, then `SCORE: <n>/10` (against the stated request and constraints, plus what would raise it). For code reviews, tell members not to deduct points for missing permanent tests on narrow fixes, UI polish, or rare edges when verification proof is provided, and to flag low-value or redundant new tests.
