@@ -27,4 +27,4 @@ Show every capture in chat with a one-line caption.
 - **With a PR**: put `## Proof` as the **last** section of the PR body. On GitHub, write the heading and captioned fenced command blocks first (`--body-file`), then attach media with `gh pr edit <number> --attach '<file>#<caption>'` (`gh` 2.99+, which appends to the body end); re-read the PR body to confirm. Use the host's attachment upload elsewhere; if upload fails, say so and include paths.
 - **Without a PR**: return media paths, captions, and command evidence so the caller can attach them when opening the PR.
 
-Stop only servers started in this run (by recorded handle), remove any added worktree, and list any change that couldn't be proven with its reason.
+Remove any added base worktree and stop its temporary "before" server (by recorded handle). Keep the current worktree's preview server running and include its URL in your reply (following repo/global preview-server instructions, e.g. its Tailscale URL via `portless`) so the user can try the change; stop it only when landing/merging or when asked. List any change that couldn't be proven with its reason.
