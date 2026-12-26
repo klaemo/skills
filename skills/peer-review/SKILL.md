@@ -5,7 +5,7 @@ description: Run one read-only cross-lab code review pass, with the caller judgi
 
 # Peer review
 
-One read-only review pass of one change by a cross-lab reviewer at **high** reasoning effort — **GPT-6.3 Astra** by default, or the latest **Gemini Neon** when the caller is already on an OpenAI/GPT model (unless the user names another model or effort). The reviewer reads and reports; you judge every finding and make fixes. Fixes stay in the working tree (don't commit or push) and are **not** re-reviewed — another pass requires a new invocation.
+One read-only review pass of one change by a cross-lab reviewer at **high** reasoning effort — **GPT-6.3 Astra** by default, or the latest **Gemini Neon** when the caller is already on an OpenAI/GPT model (unless the user names another model or effort). The reviewer reads and reports; you judge every finding and make fixes. When the reviewed branch has an open PR, or the caller asks for it, commit the fixes and push them to that branch; otherwise they stay in the working tree. Fixes are **not** re-reviewed — another pass requires a new invocation.
 
 ## 1. Prepare scope and checks
 
@@ -33,7 +33,7 @@ Verify every finding against the code (reproduce when possible) and grade severi
 - **fixed**: smallest fix (prefer deleting/narrowing over new abstractions) and prove it (repro, throwaway test, or runtime check); commit a permanent test only if it clears the repo's testing bar (delete throwaway repro tests after verifying; never add tests to satisfy a nit).
 - **declined**: cite evidence (`file:line`, test, command output, or the repo's testing bar), or note out-of-scope/nit items as follow-ups.
 
-Keep fixes minimal. Once they are all in, run the repo's full checks once. Report (even when there are no findings):
+Keep fixes minimal. Once they are all in, run the repo's full checks once. With an open PR, commit and push the fixes without asking, and correct the PR description where they made it wrong. Report (even when there are no findings):
 
 ```markdown
 ## Peer review
@@ -45,7 +45,7 @@ One pass by <model> (<effort>) on `<diff command>`. Verdict: <APPROVE|CHANGES>.
 | R1 | should | fixed | <what changed> |
 | R2 | nit | declined | <evidence> |
 
-Checks after fixes: <command: result>. Fixes were not re-reviewed.
+Checks after fixes: <command: result>. Fixes <pushed as <sha> | left uncommitted, no open PR> and not re-reviewed.
 ```
 
 Use your graded severity (noting the reviewer's label if you changed it).
