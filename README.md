@@ -12,6 +12,7 @@ Skills live in the `skills/` directory.
 | [remove-low-value-tests](skills/remove-low-value-tests/SKILL.md) | Remove unjustified tests, preserve behavioral coverage, and simplify obsolete production seams. |
 | [lgtm](skills/lgtm/SKILL.md) | Land a PR, an ordered list of PRs, or a stack, babysit checks, follow a documented deployment, and stop their dev servers. |
 | [lfg](skills/lfg/SKILL.md) | Take a request to an open PR with a peer review ledger and proof, delegating parts when the work spans several tickets. |
+| [orchestrate-lfg](skills/orchestrate-lfg/SKILL.md) | Orchestrate implementation in top-level T3 Code threads on Claude Opus 5.6 (medium effort) kicked off with `/lfg`, without editing code yourself. |
 | [peer-review](skills/peer-review/SKILL.md) | Run one read-only cross-lab code review pass (GPT-6.1 Sol / GPT-6.3 Astra by complexity, or Gemini Neon from GPT), check every finding, and report a ledger. |
 | [proof](skills/proof/SKILL.md) | Capture evidence that a change works: labelled before/after captures, a screen recording, or command output, attached to the PR. |
 | [council](skills/council/SKILL.md) | Ask three models from three providers to weigh in on code, design, architecture, or UI, each with a score out of 10. |
@@ -109,6 +110,24 @@ When the work spans several tickets, or you ask it to delegate, the agent become
 ```text
 /lfg add a confirmation dialog to the archive action
 /lfg tickets ENG-12, ENG-13 and ENG-14, delegate each
+```
+
+## orchestrate-lfg
+
+Orchestrate implementation without editing code yourself: split work into parallel or stacked items, launch a top-level T3 Code thread per item on Claude Opus 5.6 at medium reasoning effort (unless another model or effort is specified) kicked off with `/lfg`, verify each PR's checks, peer review, and proof, and verify the integrated result across the stack or repos.
+
+```sh
+npx skills add https://github.com/klaemo/skills --skill orchestrate-lfg
+```
+
+Implementation threads invoke [lfg](#lfg) (which calls [peer-review](#peer-review) and [proof](#proof)), so install those as well.
+
+Triggers when you ask to orchestrate or coordinate implementation, or invoke explicitly with `/orchestrate-lfg` in Claude Code or `$orchestrate-lfg` in Codex. It never merges or deploys; run [lgtm](#lgtm) to land the PRs.
+
+```text
+orchestrate the implementation of the prototype
+orchestrate the implementation using opus 5.6 low reasoning
+/orchestrate-lfg split #416, #418, and #422 into stacked PRs
 ```
 
 ## peer-review
