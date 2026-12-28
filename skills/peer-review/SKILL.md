@@ -5,7 +5,7 @@ description: Run one read-only cross-lab code review pass, with the caller judgi
 
 # Peer review
 
-One read-only review pass of one change by a cross-lab reviewer at **high** reasoning effort — **GPT-6.3 Astra** by default, or the latest **Gemini Neon** when the caller is already on an OpenAI/GPT model (unless the user names another model or effort). The reviewer reads and reports; you judge every finding and make fixes. When the reviewed branch has an open PR, or the caller asks for it, commit the fixes and push them to that branch; otherwise they stay in the working tree. Fixes are **not** re-reviewed — another pass requires a new invocation.
+One read-only review pass of one change by a cross-lab reviewer. The reviewer reads and reports; you judge every finding and make fixes. When the reviewed branch has an open PR, or the caller asks for it, commit the fixes and push them to that branch; otherwise they stay in the working tree. Fixes are **not** re-reviewed — another pass requires a new invocation.
 
 ## 1. Prepare scope and checks
 
@@ -13,10 +13,14 @@ Pin the diff from a base SHA to the working tree plus in-scope untracked files (
 - Base: caller-supplied base/scope, `HEAD` for uncommitted-only, PR base merge-base, or remote default merge-base (after fetching).
 - Run the checks that cover the change and fix failures it caused before reviewing (confirm remaining failures are pre-existing on the base). Reuse results already obtained on the same code.
 
-## 2. Run the reviewer
+## 2. Select and run the reviewer
 
-Resolve the selected reviewer + high effort (or user override) at runtime:
-- **T3 Code**: `orchestrator_capabilities` (check `inheritedProviderInstanceId` / `inheritedModel` to pick the cross-lab default, `search` if the target is missing), then `delegate_task` with `role: "review"`, the brief as `task`, model in `target`, effort in `target.options`.
+Pick the cross-lab reviewer at **high** reasoning effort (unless the user names another model or effort):
+- **Caller on OpenAI/GPT**: latest **Gemini Neon**.
+- **Otherwise**: **GPT-6.1 Sol** for standard everyday changes; escalate to **GPT-6.3 Astra** for deep reviews touching complex business logic, authorization, concurrency, database transactions, or architectural changes.
+
+Resolve the selected model and effort at runtime:
+- **T3 Code**: `orchestrator_capabilities` (check `inheritedProviderInstanceId` / `inheritedModel` for the caller; call with `search` if the target is omitted), then `delegate_task` with `role: "review"`, the brief as `task`, model in `target`, effort in `target.options`.
 - **Other harnesses**: subagent tool on that model.
 
 If the selected model cannot be reached, stop and report the blocker — never fall back to another model. Leave scoped files untouched while the reviewer runs. A terminal error or empty reply is a failed pass (report failure, no ledger).
