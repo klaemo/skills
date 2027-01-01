@@ -10,6 +10,7 @@ Skills live in the `skills/` directory.
 | --- | --- |
 | [impossible-states](skills/impossible-states/SKILL.md) | Simplify a codebase by making invalid states unrepresentable, carrying parsed types through every consumer, and removing redundant defenses. |
 | [remove-low-value-tests](skills/remove-low-value-tests/SKILL.md) | Remove unjustified tests, preserve behavioral coverage, and simplify obsolete production seams. |
+| [slop-audit](skills/slop-audit/SKILL.md) | Run a read-only whole-codebase slop audit using exhaustive file readers, cross-cutting sweeps, adversarial defenders, and line-level deduplication. |
 | [lgtm](skills/lgtm/SKILL.md) | Land a PR, an ordered list of PRs, or a stack, babysit checks, follow a documented deployment, and stop their dev servers. |
 | [lfg](skills/lfg/SKILL.md) | Take a request to an open PR with a peer review ledger and proof, delegating parts when the work spans several tickets. |
 | [orchestrate-lfg](skills/orchestrate-lfg/SKILL.md) | Orchestrate implementation in top-level T3 Code threads on Claude Opus 5.6 (medium effort) kicked off with `/lfg`, without editing code yourself. |
@@ -202,6 +203,27 @@ Invoke with `/simplify` in Claude Code or `$simplify` in Codex, or ask to simpli
 /simplify
 /simplify src/sync
 /simplify the changes on this branch compared with main
+```
+
+## slop-audit
+
+Run a read-only whole-codebase slop audit using exhaustive file readers, cross-cutting sweeps, adversarial defenders, and line-level deduplication.
+
+```sh
+npx skills add https://github.com/klaemo/skills --skill slop-audit
+```
+
+This skill runs only when you explicitly invoke it:
+
+- Claude Code: `/slop-audit`
+- Codex: `$slop-audit`
+
+It leaves the repository untouched and reports removable slop by type, net line savings (each line counted once), risk per group, owner-decision items, and verified bugs found along the way. Uses the bundled [`CATALOG.md`](skills/slop-audit/CATALOG.md) by default; ask to refresh the catalog if you want live web research for a specific stack.
+
+```text
+/slop-audit
+/slop-audit only packages/core and apps/web
+/slop-audit refresh the catalog for Rust first
 ```
 
 ## Install from a local checkout
